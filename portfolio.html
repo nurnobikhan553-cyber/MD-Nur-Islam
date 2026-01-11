@@ -1,1 +1,367 @@
-এখানে আপনার HTML বসাবেন✅
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD. Nur islam | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --verified: #1d9bf0;
+            --grad-1: #0ea5e9;
+            --grad-2: #22d3ee;
+            --grad-3: #818cf8;
+            --grad-4: #c084fc;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg-color: #f1f5f9;
+                --card-bg: #ffffff;
+                --text-main: #1e293b;
+                --text-muted: #64748b;
+                --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-card {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        /* Profile Image Ring */
+        .img-container {
+            position: relative;
+            width: 144px;
+            height: 144px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(var(--grad-1), var(--grad-2), var(--grad-3), var(--grad-4), var(--grad-1));
+            animation: rotate 2s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-img {
+            position: relative;
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--card-bg);
+            z-index: 2;
+        }
+
+        /* Name & Badge */
+        .name-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .fa-circle-check {
+            color: var(--verified);
+            font-size: 1.2rem;
+        }
+
+        /* Typing Animation */
+        .bio-text {
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 0.85rem;
+            height: 20px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--accent);
+            margin-left: 2px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Info Table */
+        .info-grid {
+            text-align: left;
+            margin-bottom: 25px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            padding-top: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .label {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .value {
+            font-weight: 600;
+            text-align: right;
+            max-width: 60%;
+        }
+
+        /* Buttons */
+        .btn-contact {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--grad-1), var(--grad-3));
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .btn-contact:active {
+            transform: scale(0.97);
+        }
+
+        /* Expandable Contact Section */
+        #contact-menu {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        #contact-menu.show {
+            max-height: 300px;
+            opacity: 1;
+            padding-top: 10px;
+        }
+
+        .social-link {
+            text-decoration: none;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .full-width { grid-column: span 2; }
+        .bg-fb { background-color: #1877f2; }
+        .bg-wa { background-color: #25d366; }
+        .bg-tg { background-color: #0088cc; }
+        .bg-tk { background-color: #000000; }
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .footer-icons {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-icons a {
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .footer-icons a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="profile-card">
+            <div class="img-container">
+                <div class="ring"></div>
+                <img src="https://fantastic-crimson-c6d8dvk6o0.edgeone.app/14547063-61c5-4f26-bbbf-8b5af71276fb.jpg" alt="MD. Nur islam" class="profile-img">
+            </div>
+
+            <div class="name-wrapper">
+                <h1>MD. Nur islam</h1>
+                <span class="fa-stack" style="font-size: 0.6em;">
+                    <i class="fa-solid fa-certificate fa-stack-2x" style="color: var(--verified);"></i>
+                    <i class="fa-solid fa-check fa-stack-1x" style="color: white; font-size: 1.2em;"></i>
+                </span>
+            </div>
+
+            <div class="bio-text">
+                <span id="typing"></span><span id="cursor">|</span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-row">
+                    <span class="label">Age:</span>
+                    <span class="value">23+</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Gender:</span>
+                    <span class="value">Male</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Religion:</span>
+                    <span class="value">Islam</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Country:</span>
+                    <span class="value">Bangladesh</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Address:</span>
+                    <span class="value">Melandaha,jamalpur,mymensingh,dhaka.</span>
+                </div>
+            </div>
+
+            <button class="btn-contact" onclick="toggleContact()">
+                Contact Me <i id="arrow-icon" class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div id="contact-menu">
+                <a href="https://www.facebook.com/share/1K7rvW8fMh/" class="social-link bg-fb full-width">
+                    <i class="fa-brands fa-facebook"></i> Facebook
+                </a>
+                <a href="https://wa.me/8801929543354" class="social-link bg-wa">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="https://t.me/nurislam217" class="social-link bg-tg">
+                    <i class="fa-brands fa-telegram"></i> Telegram
+                </a>
+                <a href="https://vm.tiktok.com/ZSHEwKJ9fPgMM-gxXwJ/" class="social-link bg-tk full-width">
+                    <i class="fa-brands fa-tiktok"></i> TikTok
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 MD. Nur islam. All rights reserved.</p>
+            <div class="footer-icons">
+                <a href="https://www.facebook.com/share/1K7rvW8fMh/"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://wa.me/8801929543354"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://t.me/nurislam217"><i class="fa-brands fa-telegram"></i></a>
+                <a href="https://vm.tiktok.com/ZSHEwKJ9fPgMM-gxXwJ/"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Typing Animation
+        const text = "GRAPHICS DESIGNER, DIGITAL MARKETER, ELECTRIC SHOP WONER.";
+        const typingSpan = document.getElementById('typing');
+        let i = 0;
+
+        function typeEffect() {
+            if (i < text.length) {
+                typingSpan.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeEffect, 100);
+            }
+        }
+
+        // Contact Toggle
+        function toggleContact() {
+            const menu = document.getElementById('contact-menu');
+            const icon = document.getElementById('arrow-icon');
+            menu.classList.toggle('show');
+            
+            if(menu.classList.contains('show')) {
+                icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            } else {
+                icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            }
+        }
+
+        window.onload = typeEffect;
+    </script>
+</body>
+</html>
